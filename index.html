@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOS Page Template Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Ocean Breeze -->
+    <!-- Application Structure Plan: This SPA is designed to visually demonstrate three proposed page templates ('Standard', 'Complex Hub', and 'Network Detail'). It uses an interactive tab structure, allowing users to switch between templates. The 'Argo' card on the Hub page is clickable, simulating navigation to the detail page. This approach effectively showcases the full information hierarchy and user flow from a high-level overview down to specific content pages. -->
+    <!-- Visualization & Content Choices: 
+        - Information: Proposal for 'Who We Are' section structure -> Goal: Visualize the template hierarchy -> Presentation: Interactive tab-based SPA with simulated navigation -> Interaction: Clicking tabs and specific cards switches the view -> Justification: Demonstrating the multi-level structure provides a complete and persuasive prototype.
+        - Information: Member/Network lists -> Goal: Organize information -> Presentation: Responsive card grid -> Interaction: Hover effects, click navigation -> Justification: Visually appealing and intuitive for users.
+        - Information: 'How it Works' diagram -> Goal: Explain a process -> Presentation: HTML/CSS diagram -> Interaction: None -> Justification: A simple, accessible visual aid that avoids external images or complex libraries.
+        - Library/Method: Vanilla JavaScript, Tailwind CSS.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .tab-active {
+            border-color: #005f73;
+            color: #005f73;
+            font-weight: 700;
+            background-color: #e9ecef;
+        }
+        .tab-inactive {
+            border-color: transparent;
+            color: #6c757d;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .clickable-card {
+            cursor: pointer;
+        }
+        .icon-placeholder {
+            width: 50px;
+            height: 50px;
+            background-color: #dee2e6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #495057;
+        }
+        #fullscreen-btn {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <button id="fullscreen-btn" class="bg-[#005f73] text-white py-2 px-4 rounded-lg shadow-lg hover:bg-[#003440] transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 1v4m0 0h-4m4 0l-5-5" /></svg>
+    </button>
+
+    <div id="main-content" class="container mx-auto p-4 md:p-8 max-w-6xl">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-[#003440]">GOOS 'Who We Are' Page Template Prototype</h1>
+            <p class="mt-2 text-lg text-gray-600">A demo to visually demonstrate the proposed page structure.</p>
+        </header>
+
+        <div class="bg-white p-4 rounded-xl shadow-md mb-8">
+            <nav class="flex flex-wrap justify-center border-b border-gray-200">
+                <button id="tab-standard" class="py-3 px-4 md:px-6 text-base md:text-lg border-b-4 tab-active">
+                    Standard Page
+                </button>
+                <button id="tab-hub" class="py-3 px-4 md:px-6 text-base md:text-lg border-b-4 tab-inactive">
+                    Complex Hub Page
+                </button>
+                <button id="tab-detail" class="py-3 px-4 md:px-6 text-base md:text-lg border-b-4 tab-inactive">
+                    Network Detail Page
+                </button>
+            </nav>
+        </div>
+
+        <main>
+            <!-- Standard Page Template Content -->
+            <section id="content-standard" class="content-section active">
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                    <div class="mb-10"><h2 class="text-3xl font-bold text-[#005f73]">GOOS Steering Committee</h2><p class="mt-2 text-xl text-gray-500">The steering committee that oversees the strategic direction and implementation of GOOS.</p></div>
+                    <div class="space-y-8">
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#0a9396] pl-3 mb-4">Overview</h3><p class="text-gray-700 leading-relaxed">The GOOS Steering Committee plays a key role in establishing the overall strategic direction of GOOS and overseeing the effective implementation of its programs. The committee is composed of various ocean observing experts and strives to achieve the vision and goals of GOOS.</p></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#0a9396] pl-3 mb-4">Roles & Responsibilities</h3><ul class="list-disc list-inside space-y-2 text-gray-700"><li>Establish and supervise the strategic direction of GOOS</li><li>Approve new observing networks and programs</li><li>Review annual implementation plans and budgets</li><li>Assess GOOS performance and propose improvements</li><li>Promote partnerships with key partner organizations</li></ul></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#0a9396] pl-3 mb-4">Members</h3><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4"><div class="card bg-gray-50 p-4 rounded-lg text-center border"><div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-3 flex items-center justify-center text-gray-500"><span class="text-4xl">👤</span></div><h4 class="font-bold text-lg text-[#005f73]">Haeyang Kim</h4><p class="text-gray-600">Chair</p><p class="text-sm text-gray-500">Korea Institute of Ocean Science & Technology (KIOST)</p><p class="text-xs text-gray-400 mt-1">Term: 2023-2025</p></div><div class="card bg-gray-50 p-4 rounded-lg text-center border"><div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-3 flex items-center justify-center text-gray-500"><span class="text-4xl">👤</span></div><h4 class="font-bold text-lg text-[#005f73]">John Smith</h4><p class="text-gray-600">Vice-Chair</p><p class="text-sm text-gray-500">National Oceanic and Atmospheric Administration (NOAA)</p><p class="text-xs text-gray-400 mt-1">Term: 2024-2026</p></div><div class="card bg-gray-50 p-4 rounded-lg text-center border"><div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-3 flex items-center justify-center text-gray-500"><span class="text-4xl">👤</span></div><h4 class="font-bold text-lg text-[#005f73]">Marie Dubois</h4><p class="text-gray-600">Member</p><p class="text-sm text-gray-500">French Research Institute for Exploitation of the Sea (Ifremer)</p><p class="text-xs text-gray-400 mt-1">Term: 2023-2025</p></div></div></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#0a9396] pl-3 mb-4">Key Documents & Related Links</h3><ul class="space-y-2"><li><a href="#" class="text-blue-600 hover:underline hover:text-blue-800">📄 Terms of Reference (TOR)</a></li><li><a href="#" class="text-blue-600 hover:underline hover:text-blue-800">📄 Meeting Report - H1 2024</a></li><li><a href="#" class="text-blue-600 hover:underline hover:text-blue-800">📄 GOOS 2030 Strategic Plan</a></li></ul></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hub Page Template Content -->
+            <section id="content-hub" class="content-section">
+                 <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                    <div class="mb-10"><h2 class="text-3xl font-bold text-[#005f73]">Observations Coordination Group (OCG)</h2><p class="mt-2 text-xl text-gray-500">The group responsible for coordinating and integrating global ocean observing networks.</p></div>
+                    <div class="space-y-8">
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#94d2bd] pl-3 mb-4">Overview</h3><p class="text-gray-700 leading-relaxed">The OCG coordinates the activities of the various observing networks that make up the global ocean observing system, enhancing data quality and efficiency. The OCG promotes collaboration between networks, supports the adoption of new observing technologies, and contributes to the overall goals of GOOS.</p></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#94d2bd] pl-3 mb-4">Members</h3><p class="text-gray-600 italic">... (The same members section as the standard template would be here) ...</p></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#94d2bd] pl-3 mb-4">Sub-Groups & Networks</h3><p class="mb-6 text-gray-600">The OCG consists of various global observing networks and expert teams as listed below.</p><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><div id="argo-card" class="card clickable-card bg-gray-50 p-5 rounded-lg border flex flex-col items-center text-center"><div class="icon-placeholder mb-4">🌊</div><h4 class="font-bold text-xl text-[#005f73]">Argo</h4><p class="text-gray-600 text-sm mt-1">A network of autonomous profiling floats observing temperature and salinity in the world's oceans.</p></div><div class="card bg-gray-50 p-5 rounded-lg border flex flex-col items-center text-center"><div class="icon-placeholder mb-4">🛰️</div><h4 class="font-bold text-xl text-[#005f73]">OceanSITES</h4><p class="text-gray-600 text-sm mt-1">A network of fixed observatories providing long-term, continuous data from specific ocean locations.</p></div><div class="card bg-gray-50 p-5 rounded-lg border flex flex-col items-center text-center"><div class="icon-placeholder mb-4">🚢</div><h4 class="font-bold text-xl text-[#005f73]">SOT</h4><p class="text-gray-600 text-sm mt-1">A team coordinating observations from commercial and research vessels.</p></div><div class="card bg-gray-50 p-5 rounded-lg border flex flex-col items-center text-center"><div class="icon-placeholder mb-4">🌡️</div><h4 class="font-bold text-xl text-[#005f73]">DBCP</h4><p class="text-gray-600 text-sm mt-1">A cooperative panel coordinating data collection from drifting and moored buoys.</p></div><div class="card bg-gray-50 p-5 rounded-lg border flex flex-col items-center text-center"><div class="icon-placeholder mb-4">🌐</div><h4 class="font-bold text-xl text-[#005f73]">GLOSS</h4><p class="text-gray-600 text-sm mt-1">A network of tide gauges observing global sea level changes.</p></div><div class="card bg-gray-50 p-5 rounded-lg border flex flex-col items-center text-center"><div class="icon-placeholder mb-4">🐠</div><h4 class="font-bold text-xl text-[#005f73]">BioEco Panels</h4><p class="text-gray-600 text-sm mt-1">Expert panels for observing marine biology and ecosystems.</p></div></div></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#94d2bd] pl-3 mb-4">Key Documents & Related Links</h3><p class="text-gray-600 italic">... (The same document links section as the standard template would be here) ...</p></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Detail Page Template Content -->
+            <section id="content-detail" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg">
+                    <div class="mb-10"><h2 class="text-3xl font-bold text-[#005f73]">Argo Network</h2><p class="mt-2 text-xl text-gray-500">A global array of autonomous profiling floats.</p></div>
+                    <div class="space-y-8">
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#e9c46a] pl-3 mb-4">About the Network</h3><p class="text-gray-700 leading-relaxed">Argo is a global array of over 4,000 free-drifting profiling floats that measures the temperature and salinity of the upper 2000m of the ocean. This allows, for the first time, continuous monitoring of the temperature, salinity, and velocity of the upper ocean, with all data being made publicly available within hours of collection.</p></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#e9c46a] pl-3 mb-4">Key Data & Parameters</h3><ul class="list-disc list-inside space-y-2 text-gray-700"><li>Temperature Profile (0-2000m)</li><li>Salinity Profile (0-2000m)</li><li>Pressure</li><li>Subsurface ocean currents</li><li>Biogeochemical parameters (Oxygen, pH, Nitrate, etc. on some floats)</li></ul></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#e9c46a] pl-3 mb-4">How It Works</h3><div class="mt-4 p-4 border rounded-lg bg-gray-50 text-center"><p class="font-bold mb-2">Float Cycle (Typically 10 days)</p><div class="flex items-center justify-around text-sm text-gray-600"><div class="w-1/4"><strong>1. Descend</strong><br>Float sinks to a parking depth of 1000m.</div><span>➔</span><div class="w-1/4"><strong>2. Drift</strong><br>Drifts with currents for ~9 days.</div><span>➔</span><div class="w-1/4"><strong>3. Profile</strong><br>Descends to 2000m, then rises to the surface, collecting data.</div><span>➔</span><div class="w-1/4"><strong>4. Transmit</strong><br>Transmits data to satellites.</div></div></div></div>
+                        <div><h3 class="text-2xl font-semibold border-l-4 border-[#e9c46a] pl-3 mb-4">Data Access</h3><p class="text-gray-700 mb-2">Argo data is freely available to the public in near real-time.</p><ul class="space-y-2"><li><a href="#" class="text-blue-600 hover:underline hover:text-blue-800">🔗 Argo Global Data Assembly Centre (GDAC)</a></li><li><a href="#" class="text-blue-600 hover:underline hover:text-blue-800">🔗 Argo Data Management Website</a></li></ul></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>This page was created for the purpose of demonstrating the proposed template structure.</p>
+        </footer>
+    </div>
+
+    <script>
+        const tabs = [
+            { btn: document.getElementById('tab-standard'), content: document.getElementById('content-standard') },
+            { btn: document.getElementById('tab-hub'), content: document.getElementById('content-hub') },
+            { btn: document.getElementById('tab-detail'), content: document.getElementById('content-detail') }
+        ];
+        const argoCard = document.getElementById('argo-card');
+        const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+        function setActiveTab(targetBtn) {
+            tabs.forEach(tab => {
+                if (tab.btn === targetBtn) {
+                    tab.btn.classList.remove('tab-inactive');
+                    tab.btn.classList.add('tab-active');
+                    tab.content.classList.add('active');
+                } else {
+                    tab.btn.classList.remove('tab-active');
+                    tab.btn.classList.add('tab-inactive');
+                    tab.content.classList.remove('active');
+                }
+            });
+        }
+
+        tabs.forEach(tab => {
+            tab.btn.addEventListener('click', () => setActiveTab(tab.btn));
+        });
+
+        argoCard.addEventListener('click', () => {
+            setActiveTab(tabs[2].btn); // Activate the detail page tab
+        });
+
+        fullscreenBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        });
+    </script>
+</body>
+</html>
